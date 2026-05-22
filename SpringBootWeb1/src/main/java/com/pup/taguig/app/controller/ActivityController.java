@@ -1,67 +1,68 @@
-package com.pup.taguig.app;
+package com.pup.taguig.app.controller;
 
+import com.pup.taguig.app.dto.ActivityRequestDTO;
+import com.pup.taguig.app.dto.ActivityResponseDTO;
+import com.pup.taguig.app.model.Activity;
+import com.pup.taguig.app.service.ActivityService;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.*;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 
-import org.springframework.boot.SpringApplication;
-import org.springframework.boot.autoconfigure.SpringBootApplication;
-import org.springframework.boot.persistence.autoconfigure.EntityScan;
-import org.springframework.data.jpa.repository.config.EnableJpaRepositories;
+@RestController
+@RequestMapping("/activities")
+public class ActivityController {
 
-import com.pup.taguig.app.model.Calculator;
-import com.pup.taguig.app.model.Student;
-import com.pup.taguig.app.model.User;
+    private List<ActivityResponseDTO> activities = null;
+    
+    @Autowired
+    private ActivityService activityService; 
 
-@SpringBootApplication
-@EntityScan("com.pup.taguig.app.model")
-public class SpringBootWeb1Application {
+    @PostMapping("/")
+    public Long createActivity(@RequestBody ActivityRequestDTO activity) {
+    	Long result = null;
+    	
+    	if (Objects.nonNull(activity)) {
+    		result = activityService.addAct(activity);
+    	}
+        return result;
+    }
+    
+    @GetMapping("/")
+    public List<ActivityResponseDTO> getAllActivities() {
+        return activityService.retrieveAllActivities();
+    }
 
-	public static void main(String[] args) {
-		SpringApplication.run(SpringBootWeb1Application.class, args);
-		
-		System.out.println("Hello World!");
-		
-//		User user = new User();
-//		user.setFirstName("Dann Kyle");
-//		user.setLastName("Jundam");
-//		user.setAge(3);
-		
-		User user = new User("Dann Kyle", "Jundam", 3);
-		
-		System.out.println(user.toString());
-		
-//		Calculator calculator = new Calculator(10, 2);
-//		
-//		System.out.println(calculator.add());
-//		System.out.println(calculator.subtract());
-//		System.out.println(calculator.multiply());
-//		System.out.println(calculator.divide());
-//		
-//		List<Student> students = new ArrayList<>();
-//		
-//		Student st1 = new Student((long) 1,"Dann", "Jundam", 87, 92);
-//		Student st2 = new Student((long) 2,"Jermaine", "Agulto", 89, 94);
-//		Student st3 = new Student((long) 3,"Frankie", "Espinola", 86, 94);
-//		Student st4 = new Student((long) 4,"John", "Bautista", 74, 73);
-//		Student st5 = new Student((long) 5,"Josh", "Serohijos", 78, 71);
-//		
-//		students.add(st1);
-//		students.add(st2);
-//		students.add(st3);
-//		students.add(st4);
-//		students.add(st5);
-//		
-////		students.add(new Student("Josh", "Serohijos", 78, 71));
-//
-//		for (Student student : students) {
-//			System.out.println(student.getFirstName() 
-//					+ " " 
-//					+ student.getLastName() 
-//					+ " - "
-//					+ student.compute()
-//					+ " - "
-//					+ student.evaluate());
-//		}
-	}
-
+    @GetMapping("/{id}")
+    public Activity getActivityById(@PathVariable Long id) {
+    	if (Objects.nonNull(id)) {
+			return activityService.getByActivityId(id);
+		}
+        int size = (activities != null) ? activities.size() : 0;
+		System.out.println("Total Activities in List: " + size);
+		return null;
+    }
+    
+    @PutMapping("/{id}")
+    public Activity updateActivity(@PathVariable Long id, @RequestBody Activity updatedData) {
+    	if (Objects.nonNull(id)) {
+			return activityService.updateAct(id, updatedData);
+		}
+        return null;
+    }
+    
+    @DeleteMapping("/{id}")
+    public String deleteActivity(@PathVariable Long id) {
+    	if (Objects.nonNull(id)) {
+			boolean isDeleted = activityService.deleteAct(id);
+            if (isDeleted) {
+                return "Activity deleted successfully.";
+            } else {
+                return "Activity not found.";
+            }
+		}
+    	return "Invalid ID provided.";
+    }
 }
