@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace= "com.pup.taguig.app.repositoryM.StudentMapper">
+
+	<resultMap id = "studentResultMap" type="com.pup.taguig.app.model.StudentM">
+		<id column = "stud_Id" property = "studId"/>
+		<result column = "first_name" property = "firstName"/>
+		<result column = "last_name" property = "lastName"/>
+		<result column = "midterm_grade" property = "midtermGrade"/>
+		<result column = "final_grade" property = "finalGrade"/>
+	</resultMap>
+	
+	<resultMap id = "studentResultMap1" type="com.pup.taguig.app.model.StudentM">
+		<id column = "stud_Id" property = "studId"/>
+		<result column = "first_name" property = "firstName"/>
+		<result column = "last_name" property = "lastName"/>
+		<result column = "midterm_grade" property = "midtermGrade"/>
+		<result column = "final_grade" property = "finalGrade"/>
+	</resultMap>
+
+	<select id = "findUserById" resultMap = "studentResultMap">	
+		SELECT 
+			* 
+		FROM 
+			student 
+		WHERE 
+			id = #{studId}
+	</select>
+	
+	<select id="retrieveAllStudents" resultMap="studentResultMap">
+        SELECT 
+        	* 
+        FROM 
+        	student
+    </select>
+    
+    <insert id = "insertStudent" useGeneratedKeys="true" keyProperty="studId">
+    	INSERT INTO student 
+    		(first_name, last_name, midterm_grade, final_grade) 
+    	VALUES 
+    		(#{firstName}, 
+    		#{lastName},
+    		#{midtermGrade},
+    		#{finalGrade})
+    </insert>
+
+</mapper>
