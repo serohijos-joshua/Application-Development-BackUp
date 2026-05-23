@@ -12,4 +12,6 @@ public interface StudentService {
 	public List<StudentResponseDTO> retrieveAllStudents();
 	
 	public Long insertStudent(StudentRequestDTO request);
+	
+	public boolean deleteStudentById(Long studId);
 }

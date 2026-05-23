@@ -91,7 +91,7 @@ public class UserController {
 	
 	@DeleteMapping("/{studId}")
 	public boolean deleteStudent(@PathVariable Long studId) {
-		return userService.deleteStudent(studId);
+		return studentService.deleteStudentById(studId);
 	}
 	
 }
