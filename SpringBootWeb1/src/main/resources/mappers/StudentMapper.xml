@@ -9,6 +9,7 @@
 		<result column = "last_name" property = "lastName"/>
 		<result column = "midterm_grade" property = "midtermGrade"/>
 		<result column = "final_grade" property = "finalGrade"/>
+		<association property="department" resultMap="departmentResultMap"></association>
 	</resultMap>
 	
 	<resultMap id = "studentResultMap1" type="com.pup.taguig.app.model.StudentM">
@@ -21,11 +22,19 @@
 
 	<select id = "findUserById" resultMap = "studentResultMap">	
 		SELECT 
-			* 
-		FROM 
-			student 
-		WHERE 
-			id = #{studId}
+		    s.stud_Id,
+		    s.first_name,
+		    s.last_name,
+		    s.midterm_grade,
+		    s.final_grade,
+		    d.Id AS department_id,
+		    d.name,
+		    d.display_name
+	    FROM student s 
+	    LEFT JOIN department d 
+	    		ON s.department_id = d.id
+        WHERE 
+        		s.stud_Id = #{studId}
 	</select>
 	
 	<select id="retrieveAllStudents" resultMap="studentResultMap">
@@ -44,5 +53,18 @@
     		#{midtermGrade},
     		#{finalGrade})
     </insert>
+	
+    <delete id="deleteById" parameterType="long">
+    	DELETE
+    	FROM * student
+    	WHERE 
+    		id = #{studId}
+    	</delete>
+    	
+    	<resultMap id="departmentResultMap" type="com.pup.taguig.app.model.Department">
+		<id column="Id" property="Id"/>
+		<result column = "name" property = "name"/>
+		<result column = "display_name" property = "displayName"/>
+    	</resultMap>
 
 </mapper>

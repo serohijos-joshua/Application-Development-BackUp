@@ -13,4 +13,6 @@ public interface StudentMapper {
 	public List<StudentM> retrieveAllStudents();
 	
 	public Long insertStudent(StudentM request);
+	
+	public boolean deleteStudentById(Long id);
 }
