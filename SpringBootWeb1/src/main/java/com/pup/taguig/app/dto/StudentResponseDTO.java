@@ -2,14 +2,12 @@ package com.pup.taguig.app.dto;
 
 public class StudentResponseDTO {
 	private Long studId;
-	
 	private String firstName;
-	
 	private String lastName;
-	
 	private float midtermGrade;
-	
 	private float finalGrade;
+	
+	private DepartmentResponseDTO department;
 	
 	public StudentResponseDTO(Long studId, String firstName, String lastName, float midtermGrade, float finalGrade) {
 		super();
@@ -58,6 +56,14 @@ public class StudentResponseDTO {
 
 	public void setFinalGrade(float finalGrade) {
 		this.finalGrade = finalGrade;
+	}
+
+	public DepartmentResponseDTO getDepartment() {
+		return department;
+	}
+
+	public void setDepartment(DepartmentResponseDTO department) {
+		this.department = department;
 	}
 	
 	
