@@ -18,6 +18,10 @@ public class StudentResponseDTO {
 		this.finalGrade = finalGrade;
 	}
 
+	public StudentResponseDTO() {
+		// TODO Auto-generated constructor stub
+	}
+
 	public Long getStudId() {
 		return studId;
 	}
