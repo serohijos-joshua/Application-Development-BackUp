@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace = "com.pup.taguig.app.repository.DepartmentMapper">
+    <resultMap id = "departmentResultMap" type="com.pup.taguig.app.model.Department">
+        <id column = "Id" property = "id"/>
+        <result column = "name" property = "name"/>
+        <result column = "display_name" property = "displayName"/>
+        
+        <collection property="students" ofType="com.pup.taguig.app.model.StudentM">
+        		<id column = "stud_Id" property = "studId"/>
+        		<result column = "first_name" property = "firstName"/>
+        		<result column = "last_name" property = "lastName"/>
+        		<result column = "midterm_grade" property = "midtermGrade"/>
+        		<result column = "final_grade" property = "finalGrade"/>
+        </collection>
+    </resultMap>
+    
+    <select id="getDepartmentAndStudentsById" resultMap="departmentResultMap">
+    	SELECT
+    		d.id AS dept_Id,
+    		d.name,
+    		d.display_name,
+    		s.stud_id,
+    		s.first_name,
+    		s.last_name,
+    	FROM department as d
+    	JOIN student as s
+    		ON s.department_id = d.id
+    	WHERE d.id = #{id}
+    </select>
+
+</mapper>

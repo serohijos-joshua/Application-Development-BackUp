@@ -10,7 +10,9 @@ import lombok.Setter;
 @Setter
 @NoArgsConstructor
 public class Department {
-	private int id;
+	private Long id;
 	private String name;
 	private String displayName;	
+	
+	private List<StudentM> students;
 }
