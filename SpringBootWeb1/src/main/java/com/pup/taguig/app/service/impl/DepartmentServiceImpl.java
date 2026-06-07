@@ -7,7 +7,6 @@ import java.util.Objects;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import com.pup.taguig.app.dto.DepartmentRequestDTO;
 import com.pup.taguig.app.dto.DepartmentResponseDTO;
 import com.pup.taguig.app.dto.StudentResponseDTO;
 import com.pup.taguig.app.model.Department;

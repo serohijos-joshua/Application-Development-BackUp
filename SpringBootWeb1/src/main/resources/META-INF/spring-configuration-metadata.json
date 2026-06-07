@@ -1,0 +1,35 @@
+{
+  "groups": [
+    {
+      "name": "mybatis.configuration",
+      "type": "org.apache.ibatis.session.Configuration",
+      "sourceType": "org.apache.ibatis.session.Configuration"
+    },
+    {
+      "name": "mybatis",
+      "type": "org.mybatis.spring.boot.autoconfigure.MybatisProperties",
+      "sourceType": "org.mybatis.spring.boot.autoconfigure.MybatisProperties"
+    }
+  ],
+  "properties": [
+    {
+      "name": "mybatis.mapper-locations",
+      "type": "java.lang.String[]",
+      "description": "Locations of MyBatis mapper XML files.",
+      "sourceType": "org.mybatis.spring.boot.autoconfigure.MybatisProperties"
+    },
+    {
+      "name": "mybatis.type-aliases-package",
+      "type": "java.lang.String",
+      "description": "Package name for auto-mapping of type aliases.",
+      "sourceType": "org.mybatis.spring.boot.autoconfigure.MybatisProperties"
+    },
+    {
+      "name": "mybatis.configuration.log-impl",
+      "type": "java.lang.String",
+      "description": "MyBatis logging implementation.",
+      "sourceType": "org.apache.ibatis.session.Configuration"
+    }
+  ],
+  "hints": []
+}

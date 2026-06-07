@@ -8,7 +8,6 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import com.pup.taguig.app.dto.DepartmentRequestDTO;
 import com.pup.taguig.app.dto.DepartmentResponseDTO;
 import com.pup.taguig.app.service.DepartmentService;
 
